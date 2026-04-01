@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Manicure - Dashboard (Visão Estática)</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rose: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-rose-50 text-gray-800">
+
+    <nav class="bg-white shadow-sm border-b border-rose-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-spa text-rose-500 text-2xl mr-2"></i>
+                    <span class="font-bold text-xl text-gray-900">Glamour Nails</span>
+                </div>
+                <div class="flex items-center">
+                    <img class="h-8 w-8 rounded-full border border-rose-200" src="https://ui-avatars.com/api/?name=Designer&background=fecdd3&color=e11d48" alt="Perfil">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">Sua Agenda de Hoje</h1>
+            <a href="demo-agendar.html" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-full shadow transition duration-200 text-sm font-medium">
+                <i class="fa-solid fa-plus mr-1"></i> Novo
+            </a>
+        </div>
+
+        <!-- Lista de Agendamentos -->
+        <div class="bg-white rounded-2xl shadow-sm border border-rose-100 overflow-hidden">
+            <div class="divide-y divide-rose-50">
+                
+                <div class="p-6 hover:bg-rose-50 transition duration-150 flex flex-col sm:flex-row sm:items-center justify-between">
+                    <div class="flex items-center mb-4 sm:mb-0">
+                        <div class="bg-rose-100 text-rose-600 rounded-lg p-3 font-bold text-center min-w-[80px]">
+                            <div class="text-xs uppercase tracking-wider">Hoje</div>
+                            <div class="text-lg">09:00</div>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-lg font-semibold text-gray-900">Maria Silva</h2>
+                            <p class="text-sm text-gray-500">Alongamento em Gel (120 min)</p>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-1">
+                                Pago (Sinal)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-rose-500 hover:text-rose-700 bg-rose-50 p-2 rounded-full transition"><i class="fa-brands fa-whatsapp text-lg"></i></button>
+                        <button class="text-gray-400 hover:text-rose-500 bg-gray-50 p-2 rounded-full transition"><i class="fa-solid fa-notes-medical text-lg"></i></button>
+                    </div>
+                </div>
+
+                <div class="p-6 hover:bg-rose-50 transition duration-150 flex flex-col sm:flex-row sm:items-center justify-between opacity-60">
+                    <div class="flex items-center mb-4 sm:mb-0">
+                        <div class="bg-gray-100 text-gray-600 rounded-lg p-3 font-bold text-center min-w-[80px]">
+                            <div class="text-xs uppercase tracking-wider">Hoje</div>
+                            <div class="text-lg">14:00</div>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-lg font-semibold text-gray-900">Ana Beatriz</h2>
+                            <p class="text-sm text-gray-500">Manutenção Fibra</p>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 mt-1">
+                                Pendente Sinal
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-rose-500 hover:text-rose-700 bg-rose-50 p-2 rounded-full transition"><i class="fa-brands fa-whatsapp text-lg"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</body>
+</html>

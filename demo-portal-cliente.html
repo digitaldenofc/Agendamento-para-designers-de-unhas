@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Horário - Modo Demonstração (Cliente)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { rose: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 500: '#f43f5e', 600: '#e11d48' } }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .horario-radio:checked + label {
+            background-color: #f43f5e;
+            color: white;
+            border-color: #f43f5e;
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] min-h-screen font-sans text-gray-800">
+
+    <div class="max-w-md mx-auto bg-white min-h-screen sm:min-h-0 sm:mt-10 sm:rounded-3xl sm:shadow-2xl border-x sm:border border-gray-100 overflow-hidden relative">
+        
+        <div class="h-40 bg-rose-200 relative">
+            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover opacity-80" alt="Salão">
+            <div class="absolute -bottom-10 left-1/2 transform -translate-x-1/2">
+                <img src="https://ui-avatars.com/api/?name=Glamour+Nails&background=fff1f2&color=f43f5e" class="w-20 h-20 rounded-full border-4 border-white shadow-md">
+            </div>
+        </div>
+
+        <div class="pt-14 px-6 pb-8 text-center">
+            <h1 class="text-xl font-bold text-gray-900">Glamour Nails by Jéssica</h1>
+            <p class="text-sm text-gray-500 mt-1">Sinta-se linda e poderosa.</p>
+        </div>
+
+        <hr class="border-gray-100">
+
+        <div class="px-6 py-6">
+            <form action="#" method="GET" id="agendamentoForm">
+                
+                <div class="space-y-4 mb-6">
+                    <h2 class="text-base font-semibold text-gray-800">1. Seus Dados</h2>
+                    <input type="text" name="nome" placeholder="Seu Nome Completo" class="w-full bg-gray-50 border border-gray-200 text-gray-700 py-3.5 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 transition" required>
+                    <input type="tel" name="whatsapp" placeholder="WhatsApp (DDD + Número)" class="w-full bg-gray-50 border border-gray-200 text-gray-700 py-3.5 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 transition" required>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <h2 class="text-base font-semibold text-gray-800">2. Qual o seu desejo de hoje?</h2>
+                    <select name="servicoId" id="servicoId" class="w-full bg-rose-50 border border-rose-100 text-rose-900 py-3.5 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 transition font-medium" required onchange="buscarHorariosMock()">
+                        <option value="">Me conte qual o serviço...</option>
+                        <option value="1">Alongamento Fibra de Vidro - R$ 150</option>
+                        <option value="2">Manutenção (Até 25 dias) - R$ 90</option>
+                        <option value="3">Banho de Gel - R$ 110</option>
+                    </select>
+                </div>
+
+                <div class="space-y-4 mb-8">
+                    <h2 class="text-base font-semibold text-gray-800">3. Dia e Horário</h2>
+                    <input type="date" name="data" id="dataSelecionada" class="w-full bg-gray-50 border border-gray-200 text-gray-700 py-3.5 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 transition min-today" required onchange="buscarHorariosMock()">
+                    
+                    <div id="loadingHorarios" class="text-center py-4 hidden">
+                        <i class="fa-solid fa-spinner fa-spin text-rose-500 text-xl"></i>
+                    </div>
+
+                    <div id="containerHorarios" class="grid grid-cols-3 gap-3 mt-4">
+                        <div class="text-center text-sm text-gray-400 col-span-3 pb-2 pt-2">Selecione o serviço e data acima para ver se há vaga.</div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSubmit" onclick="alert('Isso é apenas um HTML estático de demonstração visual. O backend precisa estar rodando no Spring Boot para salvar o dado real.'); return false;" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-4 px-4 rounded-xl shadow-lg transition duration-200 flex items-center justify-center opacity-50 cursor-not-allowed" disabled>
+                    Reservar Meu Horário <i class="fa-solid fa-sparkles ml-2"></i>
+                </button>
+                <p class="text-center text-xs text-gray-400 mt-4">Um Pix correspondente ao valor de "Sinal" será cobrado após o ok no Whatsapp.</p>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('dataSelecionada').setAttribute('min', hoje);
+        });
+
+        function buscarHorariosMock() {
+            const servicoId = document.getElementById('servicoId').value;
+            const dataStr = document.getElementById('dataSelecionada').value;
+            const container = document.getElementById('containerHorarios');
+            const btn = document.getElementById('btnSubmit');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            if (!servicoId || !dataStr) return;
+
+            container.innerHTML = '<div class="col-span-3 text-center text-xs text-gray-400"><i class="fa-solid fa-spinner fa-spin"></i> Procurando na agenda...</div>';
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+                // Simula horários com base no serviço. Se for o 1 (Alongamento 3h), poucos.
+                let horariosArray = [];
+                if(servicoId === "1") horariosArray = ["09:00", "14:00"];
+                else horariosArray = ["09:00", "11:30", "14:00", "16:30"];
+
+                horariosArray.forEach(hStr => {
+                    const id = `hora_${hStr.replace(':','')}`;
+                    const html = `
+                        <div>
+                            <input type="radio" name="hora" id="${id}" value="${hStr}" class="hidden horario-radio" required onchange="habilitarBotao()">
+                            <label for="${id}" class="block border border-gray-200 text-center py-2.5 rounded-lg text-sm font-medium text-gray-700 cursor-pointer transition hover:border-rose-300">
+                                ${hStr}
+                            </label>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', html);
+                });
+            }, 600);
+        }
+
+        function habilitarBotao() {
+            const btn = document.getElementById('btnSubmit');
+            btn.disabled = false;
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: saas-manicure
+    env: java
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/saas-manicure-0.0.1-SNAPSHOT.jar
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: manicuredb
+          property: connectionString
+      - key: DB_DRIVER
+        value: org.postgresql.Driver
+      - key: DB_USER
+        fromDatabase:
+          name: manicuredb
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: manicuredb
+          property: password
+
+databases:
+  - name: manicuredb
+    databaseName: saasmanicure
+    user: saasmanicureuser
+    plan: free
